@@ -1,0 +1,142 @@
+﻿/*
+ * Tailwind v4 entry: Human-centered, warm, accessible design for HearMe.
+ */
+@import "tailwindcss" source(none);
+@source "./src";
+@import "tw-animate-css";
+
+@theme inline {
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Brand palette */
+  --cream: #E9D9CA;
+  --cream-light: #F3EDE4;
+  --cream-soft: #FBF7F2;
+  --cream-dark: #DDD1C3;
+  --blue: #4D6080;
+  --blue-dark: #425571;
+  --blue-deep: #2C3E55;
+  --ink: #182436;
+  --orange: #F4721E;
+  --orange-dark: #E06818;
+
+  --radius: 1rem;
+  --background: #FFFFFF;
+  --foreground: var(--blue-deep);
+  --card: #FFFFFF;
+  --card-foreground: var(--blue-deep);
+  --primary: var(--blue);        /* brand blue */
+  --primary-foreground: #FFFFFF;
+  --secondary: #FBF7F2;
+  --secondary-foreground: var(--blue-deep);
+  --muted: #F3EDE4;
+  --muted-foreground: #6A7480;
+  --accent: var(--orange);       /* accent orange */
+  --accent-foreground: #FFFFFF;
+  --destructive: #D45F2A;
+  --destructive-foreground: #FFFFFF;
+  --border: #E9D9CA;
+  --input: #E9D9CA;
+  --ring: var(--blue);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 17px;
+    overflow-x: hidden;
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .skip-link:focus {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    width: auto;
+    height: auto;
+    padding: 12px 20px;
+    background: #fff;
+    color: var(--foreground);
+    border: 2px solid var(--ring);
+    border-radius: 8px;
+    z-index: 1000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
