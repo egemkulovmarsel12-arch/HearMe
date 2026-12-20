@@ -39,8 +39,8 @@ const EDGE_VOICES = [
 ];
 const DEFAULT_EDGE_VOICE = "ru-RU-DmitryNeural";
 
-// ????????????????? ElevenLabs-????? (multilingual, ??????????? ?????? ?? ???????).
-const ELEVEN_VOICE_ID = "9BWtsMINqrJLrRacOk9x"; // Aria (multilingual, ??????????? ?????? ?? ???????)
+// Default voice is resolved dynamically from the account's available voices.
+// Avoid hardcoding a Voice Library ID (free tier may block it via API).
 
 const EDGE_OUTPUT_FORMAT = "audio-24khz-96kbitrate-mono-mp3";
 // Edge синтезирует до ~10 минут аудио за запрос; 900 символов — безопасный кусок.
@@ -100,16 +100,82 @@ function sendJson(res, status, payload) {
 
 function resolveEdgeVoice(requestedVoice) {
   if (EDGE_VOICES.some((voice) => voice.id === requestedVoice)) return requestedVoice;
-  // По умолчанию используем женский голос.
   return "ru-RU-SvetlanaNeural";
 }
 
-function resolveElevenVoiceId(requestedVoiceId) {
+let cachedAccountVoice = { key: "", value: "", at: 0 };
+
+function pickBestVoiceId(voices) {
+  const list = Array.isArray(voices) ? voices : [];
+  const norm = (v) => String(v || "").toLowerCase().trim();
+  const isRu = (v) => {
+    const labels = v?.labels || {};
+    const lang = norm(labels.language);
+    const accent = norm(labels.accent);
+    const name = norm(v?.name);
+    const desc = norm(labels.description);
+    // Exact language labels/codes only (avoid false positives like "true", "russian_blue", etc.)
+    const langTokens = lang.split(/[\s,;|/()\[\]-]+/).filter(Boolean);
+    const accentTokens = accent.split(/[\s,;|/()\[\]-]+/).filter(Boolean);
+    const hasRuCode = langTokens.includes("ru") || langTokens.includes("ru-ru") || accentTokens.includes("ru") || accentTokens.includes("ru-ru");
+    const hasRussianWord = langTokens.includes("russian") || accentTokens.includes("russian") || lang === "russian" || accent === "russian";
+    const hasCyrillicHint = /[\u0400-\u04FF]/.test(String(v?.name || "")) || desc.includes("russian");
+    return hasRuCode || hasRussianWord || hasCyrillicHint || name.includes("russian");
+  };
+
+  const allowedCategory = (v) => {
+    const cat = norm(v?.category);
+    // Never pick library/shared voices (not safe for free API).
+    if (cat === "shared" || cat === "library") return false;
+    return true;
+  };
+
+  const score = (v) => {
+    let sScore = 0;
+    const cat = norm(v?.category);
+    if (isRu(v)) sScore += 100;
+    if (cat === "premade") sScore += 40;
+    if (cat === "professional" || cat === "generated" || cat === "cloned") sScore += 10;
+    if (cat === "shared" || cat === "library") sScore -= 1000;
+    return sScore;
+  };
+
+  const candidates = [...list].filter((v) => v?.voice_id && allowedCategory(v));
+  candidates.sort((a, b) => score(b) - score(a));
+  return candidates[0]?.voice_id || "";
+}
+
+async function resolveElevenVoiceId(requestedVoiceId, apiKey) {
   const explicit = typeof requestedVoiceId === "string" ? requestedVoiceId.trim() : "";
   if (explicit) return explicit;
   const configured = getEnv("ELEVENLABS_VOICE_ID");
   if (configured) return configured;
-  return ELEVEN_VOICE_ID;
+
+  const now = Date.now();
+  if (cachedAccountVoice.key === apiKey && cachedAccountVoice.value && (now - cachedAccountVoice.at) < 10 * 60 * 1000) {
+    return cachedAccountVoice.value;
+  }
+
+  try {
+    const upstream = await fetch(ELEVENLABS_VOICES_URL, {
+      headers: { "xi-api-key": apiKey, Accept: "application/json" },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (upstream.ok) {
+      const data = await upstream.json();
+      const picked = pickBestVoiceId(data?.voices);
+      if (picked) {
+        cachedAccountVoice = { key: apiKey, value: picked, at: now };
+        console.log("[api/tts] Using ElevenLabs account voice:", picked);
+        return picked;
+      }
+    }
+  } catch (e) {
+    console.warn("[api/tts] Could not resolve account voice:", e?.message || e);
+  }
+
+  // Last-resort premade fallback ID; if unavailable the handler will fall back to Edge TTS.
+  return "21m00Tcm4TlvDq8ikWAM";
 }
 
 function detectLanguageCode(text) {
@@ -379,7 +445,7 @@ export async function ttsHandler(req, res) {
       voices: apiKey ? [] : EDGE_VOICES,
       defaultEdgeVoice: resolveEdgeVoice(""),
       elevenlabsModel: apiKey ? getElevenLabsModel() : null,
-      elevenlabsVoiceId: apiKey ? resolveElevenVoiceId("") : null,
+      elevenlabsVoiceId: apiKey ? (getEnv("ELEVENLABS_VOICE_ID") || null) : null,
     });
     return;
   }
@@ -425,7 +491,7 @@ export async function ttsHandler(req, res) {
     return;
   }
 
-  const voiceId = resolveElevenVoiceId(payload.voiceId);
+  const voiceId = await resolveElevenVoiceId(payload.voiceId, apiKey);
 
   try {
     const languageCode = detectLanguageCode(text);
@@ -480,14 +546,47 @@ export async function ttsHandler(req, res) {
         else if (detail?.message) message = String(detail.message);
         else if (parsed?.message) message = String(parsed.message);
       } catch {
-        if (details) message = details.slice(0, 400);
+        if (details) message = details.slice(0, 300);
       }
-      if (upstream.status === 401) {
-        message = "ElevenLabs ???????? API-???? (401). ????????? ELEVENLABS_API_KEY.";
+
+      const lower = String(message).toLowerCase();
+      const isInvalidApiKey =
+        lower.includes("invalid api key") ||
+        lower.includes("invalid_api_key") ||
+        lower.includes("api key is invalid") ||
+        lower.includes("unauthorized") && lower.includes("api");
+
+      const isVoiceAccessError =
+        (!isInvalidApiKey) && (
+          lower.includes("free users cannot use library voices") ||
+          lower.includes("library voices via the api") ||
+          lower.includes("voice_not_found") ||
+          lower.includes("voice not found") ||
+          lower.includes("not have access") ||
+          (lower.includes("subscription") && lower.includes("voice")) ||
+          lower.includes("can not use") && lower.includes("voice")
+        );
+
+      if (isInvalidApiKey) {
+        console.error("[api/tts] ElevenLabs invalid API key:", upstream.status, message);
+        sendJson(res, 401, {
+          error: "???????? ELEVENLABS_API_KEY. ????????? ???? ? ?????????? Render.",
+          details: String(message).slice(0, 300),
+        });
+        return;
       }
-      console.error("[api/tts] ElevenLabs error:", upstream.status, details.slice(0, 500));
+
+      if (isVoiceAccessError) {
+        console.warn("[api/tts] ElevenLabs voice unavailable, falling back to Edge TTS:", message);
+        await synthesizeWithEdge(text, payload.voice, res, payload.emotion, speed);
+        return;
+      }
+
+      // keep original behavior for other errors
+      console.error("[api/tts] ElevenLabs failed:", upstream.status, message);
       sendJson(res, upstream.status >= 400 && upstream.status < 600 ? upstream.status : 502, {
         error: message,
+        details: details.slice(0, 300),
       });
       return;
     }
