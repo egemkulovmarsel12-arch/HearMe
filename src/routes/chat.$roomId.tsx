@@ -176,20 +176,20 @@ function ChatPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#E9D9CA] text-[#2C3E55]">
-      <header className="border-b border-[#DDD1C3] bg-[#E9D9CA]/95">
+    <div className="min-h-screen bg-[#4D6080] text-[#FFFFFF]">
+      <header className="border-b border-white/15 bg-[#4D6080]/95">
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link to="/" className="inline-flex items-center gap-2 text-[#2C3E55]">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E7DDD1] text-[#4D6080]">
+          <Link to="/" className="inline-flex items-center gap-2 text-[#FFFFFF]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#26364F] text-[#E9D9CA]">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9.5C7 6.462 9.462 4 12.5 4S18 6.462 18 9.5c0 2.02-1.09 3.784-2.714 4.74-.49.288-.786.83-.786 1.398V17" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/><path d="M9 17h7M12 17v3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
             </span>
             <span className="text-lg font-semibold tracking-tight">HearMe</span>
           </Link>
           <div className="flex items-center gap-3">
-            {isOwner && <Link to="/inbox" className="text-sm font-medium text-[#4D6080] underline underline-offset-4">Мои сообщения</Link>}
-            <label className="inline-flex items-center gap-2 text-sm text-[#6A7480]">
-              <input type="checkbox" checked={autoSpeak} onChange={(e) => setAutoSpeak(e.target.checked)} className="accent-[#4D6080]" />
-              Озвучивать
+            {isOwner && <Link to="/inbox" className="text-sm font-medium text-[#FFFFFF] underline underline-offset-4">??? ?????????</Link>}
+            <label className="inline-flex items-center gap-2 text-sm text-[#FFFFFF]">
+              <input type="checkbox" checked={autoSpeak} onChange={(e) => setAutoSpeak(e.target.checked)} className="accent-[#E9D9CA]" />
+              ??????????
             </label>
           </div>
         </div>
@@ -197,35 +197,35 @@ function ChatPage() {
 
       <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="mb-5">
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#4D6080]">Чат</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#2C3E55]">
-            {room ? room.name : "Загрузка..."}
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">???</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#FFFFFF]">
+            {room ? room.name : "????????..."}
           </h1>
-          <p className="mt-2 text-sm text-[#6A7480]">
-            {isOwner ? "Вы — владелец этого чата. Ответы придут собеседнику." : "Вы в чате. Напишите сообщение — собеседник увидит его на своём устройстве."}
+          <p className="mt-2 text-sm text-[#D7DFE8]">
+            {isOwner ? "?? ? ???????? ????? ????. ???????? ???????????." : "?? ? ????. ???????? ????????? ? ?????????? ?????? ??? ?? ????? ??????????."}
           </p>
         </div>
 
-        {status === "loading" && <p className="text-[#6A7480]">Загружаем чат...</p>}
-        {status === "error" && <p className="rounded-2xl border border-[#F7E2D6] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]">{error || "Чат не найден."}</p>}
+        {status === "loading" && <p className="text-[#C9D5E3]">Загружаем чат...</p>}
+        {status === "error" && <p className="rounded-2xl border border-[#7A4A3A] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]">{error || "Чат не найден."}</p>}
 
         {status === "ready" && !isOwner && !nameReady && (
-          <div className="mb-5 rounded-2xl border border-[#D6CABB] bg-white p-5">
-            <label htmlFor="guest-name" className="block text-base font-medium text-[#2C3E55]">Как вас представить?</label>
-            <p className="mt-1 text-sm text-[#74808C]">Имя увидит собеседник.</p>
+          <div className="mb-5 rounded-2xl border border-[#3E5270] bg-[#26364F] p-5">
+            <label htmlFor="guest-name" className="block text-base font-medium text-[#FFFFFF]">??? ??? ????????????</label>
+            <p className="mt-1 text-sm text-[#C9D5E3]">Имя увидит собеседник.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <input id="guest-name" value={guestName} onChange={(e) => setGuestNameState(e.target.value)} placeholder="Например: Айбек" className="min-w-0 flex-1 rounded-xl border border-[#D6CABB] bg-[#FAF6F1] px-4 py-3 text-base text-[#2C3E55] outline-none focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10" />
-              <button type="button" onClick={submitName} disabled={!guestName.trim()} className="rounded-full bg-[#F4721E] px-6 py-3 text-base font-semibold text-white disabled:opacity-45">Продолжить</button>
+              <input id="guest-name" value={guestName} onChange={(e) => setGuestNameState(e.target.value)} placeholder="????????: ?????" className="min-w-0 flex-1 rounded-xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
+              <button type="button" onClick={submitName} disabled={!guestName.trim()} className="rounded-full bg-[#E9D9CA] px-6 py-3 text-base font-semibold text-[#26364F] disabled:opacity-45">??????????</button>
             </div>
           </div>
         )}
 
         {status === "ready" && (isOwner || nameReady) && (
-          <div className="rounded-[1.5rem] border border-[#D6CABB] bg-white shadow-[0_6px_24px_rgba(31,45,61,0.05)]">
+          <div className="rounded-[1.5rem] border border-[#3E5270] bg-[#26364F] shadow-[0_8px_28px_rgba(24,36,54,0.12)]">
             <div ref={listRef} className="h-[52vh] min-h-[320px] overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
               {messages.length === 0 ? (
                 <div className="flex h-full items-center justify-center text-center">
-                  <p className="max-w-sm text-base leading-relaxed text-[#74808C]">Пока сообщений нет. Напишите первое сообщение.</p>
+                  <p className="max-w-sm text-base leading-relaxed text-[#C9D5E3]">Пока сообщений нет. Напишите первое сообщение.</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -233,10 +233,10 @@ function ChatPage() {
                     const mine = (isOwner && m.from === "owner") || (!isOwner && m.from === "guest");
                     return (
                       <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                        <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${mine ? "bg-[#4D6080] text-white" : "bg-[#EFE5D8] text-[#2C3E55]"}`}>
-                          <p className={`text-xs font-medium ${mine ? "text-[#D7EAE8]" : "text-[#74808C]"}`}>{m.name}</p>
+                        <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${mine ? "bg-[#4D6080] text-white" : "bg-[#2E405C] text-[#FFFFFF] border border-[#3E5270]"}`}>
+                          <p className={`text-xs font-medium ${mine ? "text-[#D7EAE8]" : "text-[#C9D5E3]"}`}>{m.name}</p>
                           <p className="mt-1 whitespace-pre-wrap break-words text-[0.98rem] leading-relaxed">{m.text}</p>
-                          <p className={`mt-1 text-[11px] ${mine ? "text-[#D7EAE8]" : "text-[#8C96A0]"}`}>{formatTime(m.createdAt)}</p>
+                          <p className={`mt-1 text-[11px] ${mine ? "text-[#D7EAE8]" : "text-[#AEBBCC]"}`}>{formatTime(m.createdAt)}</p>
                         </div>
                       </div>
                     );
@@ -245,7 +245,7 @@ function ChatPage() {
               )}
             </div>
 
-            <div className="border-t border-[#E3D9CD] p-4 sm:p-5">
+            <div className="border-t border-[#3E5270] p-4 sm:p-5">
               <label htmlFor="chat-msg" className="sr-only">Сообщение</label>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <textarea
@@ -253,16 +253,16 @@ function ChatPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
-                  placeholder="Напишите сообщение..."
+                  placeholder="???????? ?????????..."
                   rows={2}
-                  className="min-h-[56px] min-w-0 flex-1 resize-y rounded-2xl border border-[#D6CABB] bg-[#FAF6F1] px-4 py-3 text-base text-[#2C3E55] outline-none focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10"
+                  className="min-h-[56px] min-w-0 flex-1 resize-y rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
                 />
-                <button type="button" onClick={() => void send()} disabled={sending || !text.trim()} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#F4721E] px-7 py-3 text-base font-semibold text-white transition hover:bg-[#E06818] disabled:opacity-45">
+                <button type="button" onClick={() => void send()} disabled={sending || !text.trim()} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#E9D9CA] px-7 py-3 text-base font-semibold text-[#26364F] transition hover:bg-[#DDD0C2] disabled:opacity-45">
                   {sending ? "Отправка..." : "Отправить"}
                 </button>
               </div>
               {error && <p className="mt-3 text-sm text-[#C4552D]" role="alert">{error}</p>}
-              <p className="mt-3 text-xs text-[#7E8A95]">Enter — отправить, Shift+Enter — новая строка.</p>
+              <p className="mt-3 text-xs text-[#B9C7D8]">Enter — отправить, Shift+Enter — новая строка.</p>
             </div>
           </div>
         )}

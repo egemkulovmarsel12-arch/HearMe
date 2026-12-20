@@ -34,35 +34,36 @@
 
 :root {
   /* Brand palette */
-  --cream: #E9D9CA;
-  --cream-light: #F3EDE4;
-  --cream-soft: #FBF7F2;
-  --cream-dark: #DDD1C3;
+  --navy: #26364F;
+  --navy-soft: #2E405C;
+  --navy-muted: #31445F;
   --blue: #4D6080;
   --blue-dark: #425571;
   --blue-deep: #2C3E55;
   --ink: #182436;
-  --orange: #F4721E;
-  --orange-dark: #E06818;
+  --cream: #E9D9CA;
+  --cream-dark: #DDD0C2;
+  --white: #FFFFFF;
 
   --radius: 1rem;
-  --background: #FFFFFF;
-  --foreground: var(--blue-deep);
-  --card: #FFFFFF;
-  --card-foreground: var(--blue-deep);
-  --primary: var(--blue);        /* brand blue */
-  --primary-foreground: #FFFFFF;
-  --secondary: #FBF7F2;
-  --secondary-foreground: var(--blue-deep);
-  --muted: #F3EDE4;
-  --muted-foreground: #6A7480;
-  --accent: var(--orange);       /* accent orange */
-  --accent-foreground: #FFFFFF;
+  /* Main site background is BLUE; surfaces/cards are DARK NAVY; accents/buttons are CREAM */
+  --background: #4D6080;
+  --foreground: #FFFFFF;
+  --card: #26364F;
+  --card-foreground: #FFFFFF;
+  --primary: #E9D9CA;            /* main action = cream */
+  --primary-foreground: #26364F;
+  --secondary: #2E405C;
+  --secondary-foreground: #FFFFFF;
+  --muted: #2E405C;
+  --muted-foreground: #C9D5E3;
+  --accent: #E9D9CA;             /* accent cream */
+  --accent-foreground: #26364F;
   --destructive: #D45F2A;
   --destructive-foreground: #FFFFFF;
-  --border: #E9D9CA;
-  --input: #E9D9CA;
-  --ring: var(--blue);
+  --border: #3E5270;
+  --input: #26364F;
+  --ring: #E9D9CA;
 }
 
 @layer base {
@@ -88,6 +89,12 @@
     line-height: 1.5;
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    color: #AEBBCC;
+    opacity: 1;
+  }
+
   img {
     display: block;
     max-width: 100%;
@@ -103,7 +110,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--blue);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 

@@ -258,30 +258,30 @@ export function QrContact() {
   };
 
   return (
-    <section className="rounded-[1.5rem] border border-[#D6CABB] bg-white p-6 shadow-sm sm:p-8">
+    <section className="rounded-[1.5rem] border border-[#3E5270] bg-[#26364F] p-6 shadow-sm sm:p-8">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4D6080]">QR-код</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#2C3E55]">QR-код</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#74808C]">Выберите тип: контакт для телефона или личный QR для чата с вами.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E9D9CA]">QR-код</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#FFFFFF]">QR-код</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#C9D5E3]">Выберите тип: контакт для телефона или личный QR для чата с вами.</p>
         </div>
         {mode === "contact" && hasContactData && (
-          <button type="button" onClick={resetContact} className="rounded-full border border-[#D2C4B3] bg-white px-4 py-2 text-sm font-medium text-[#6A7480] transition hover:bg-[#F6F1EA] hover:text-[#3E4F63]">
+          <button type="button" onClick={resetContact} className="rounded-full border border-[#3E5270] bg-[#26364F] px-4 py-2 text-sm font-medium text-[#C9D5E3] transition hover:bg-[#F6F1EA] hover:text-[#EAF0F6]">
             Очистить
           </button>
         )}
         {mode === "chat" && room && (
-          <button type="button" onClick={resetChat} className="rounded-full border border-[#D2C4B3] bg-white px-4 py-2 text-sm font-medium text-[#6A7480] transition hover:bg-[#F6F1EA] hover:text-[#3E4F63]">
+          <button type="button" onClick={resetChat} className="rounded-full border border-[#3E5270] bg-[#26364F] px-4 py-2 text-sm font-medium text-[#C9D5E3] transition hover:bg-[#F6F1EA] hover:text-[#EAF0F6]">
             Новый QR-чат
           </button>
         )}
       </div>
 
-      <div className="mb-6 inline-flex rounded-full border border-[#D6CABB] bg-[#F2EBE2] p-1">
-        <button type="button" onClick={() => setMode("chat")} className={`rounded-full px-4 py-2 text-sm font-medium transition ${mode === "chat" ? "bg-[#2C3E55] text-white" : "text-[#5F6D7C] hover:text-[#2C3E55]"}`}>
+      <div className="mb-6 inline-flex rounded-full border border-[#3E5270] bg-[#F2EBE2] p-1">
+        <button type="button" onClick={() => setMode("chat")} className={`rounded-full px-4 py-2 text-sm font-medium transition ${mode === "chat" ? "bg-[#2C3E55] text-white" : "text-[#C9D5E3] hover:text-[#FFFFFF]"}`}>
           QR для общения со мной
         </button>
-        <button type="button" onClick={() => setMode("contact")} className={`rounded-full px-4 py-2 text-sm font-medium transition ${mode === "contact" ? "bg-[#2C3E55] text-white" : "text-[#5F6D7C] hover:text-[#2C3E55]"}`}>
+        <button type="button" onClick={() => setMode("contact")} className={`rounded-full px-4 py-2 text-sm font-medium transition ${mode === "contact" ? "bg-[#2C3E55] text-white" : "text-[#C9D5E3] hover:text-[#FFFFFF]"}`}>
           QR-контакт (vCard)
         </button>
       </div>
@@ -291,29 +291,29 @@ export function QrContact() {
           {mode === "contact" ? (
             <>
               <div>
-                <label htmlFor="qr-name" className="mb-2 block text-sm font-medium text-[#3E4F63]">Имя</label>
-                <input id="qr-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например: Айбек" className="w-full rounded-2xl border border-[#D2C4B3] bg-[#FAF6F1] px-4 py-3 text-[16px] text-[#2C3E55] outline-none transition placeholder:text-[#8C96A0] focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10" />
+                <label htmlFor="qr-name" className="mb-2 block text-sm font-medium text-[#EAF0F6]">Имя</label>
+                <input id="qr-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например: Айбек" className="w-full rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-[16px] text-[#FFFFFF] outline-none transition placeholder:text-[#AEBBCC] focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
               </div>
               <div>
-                <label htmlFor="qr-phone" className="mb-2 block text-sm font-medium text-[#3E4F63]">Номер телефона</label>
-                <input id="qr-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+996 700 000 000" className="w-full rounded-2xl border border-[#D2C4B3] bg-[#FAF6F1] px-4 py-3 text-[16px] text-[#2C3E55] outline-none transition placeholder:text-[#8C96A0] focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10" />
+                <label htmlFor="qr-phone" className="mb-2 block text-sm font-medium text-[#EAF0F6]">Номер телефона</label>
+                <input id="qr-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+996 700 000 000" className="w-full rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-[16px] text-[#FFFFFF] outline-none transition placeholder:text-[#AEBBCC] focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
               </div>
-              <p className="text-sm text-[#74808C]">QR-код создаётся локально и сохраняется автоматически.</p>
+              <p className="text-sm text-[#C9D5E3]">QR-код создаётся локально и сохраняется автоматически.</p>
             </>
           ) : (
             <>
               <div>
-                <label htmlFor="owner-chat-name" className="mb-2 block text-sm font-medium text-[#3E4F63]">Ваше имя (увидит собеседник)</label>
-                <input id="owner-chat-name" type="text" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="Например: Айгерим" className="w-full rounded-2xl border border-[#D2C4B3] bg-[#FAF6F1] px-4 py-3 text-[16px] text-[#2C3E55] outline-none transition placeholder:text-[#8C96A0] focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10" />
+                <label htmlFor="owner-chat-name" className="mb-2 block text-sm font-medium text-[#EAF0F6]">Ваше имя (увидит собеседник)</label>
+                <input id="owner-chat-name" type="text" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="Например: Айгерим" className="w-full rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-[16px] text-[#FFFFFF] outline-none transition placeholder:text-[#AEBBCC] focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
               </div>
 
-              <div className={`rounded-2xl border px-4 py-3 text-sm leading-relaxed ${siteStatus.ok ? "border-[#D7E7DF] bg-[#F3EDE4] text-[#4D6080]" : "border-[#F0D8D4] bg-[#FBF1EC] text-[#8A3F35]"}`}>
+              <div className={`rounded-2xl border px-4 py-3 text-sm leading-relaxed ${siteStatus.ok ? "border-[#D7E7DF] bg-[#2E405C] text-[#E9D9CA]" : "border-[#F0D8D4] bg-[#FBF1EC] text-[#8A3F35]"}`}>
                 {siteStatus.text}
               </div>
 
-              <div className="rounded-2xl border border-[#DDD1C3] bg-[#F3EDE4] p-4">
-                <p className="text-sm font-semibold text-[#2C3E55]">Как это работает</p>
-                <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#5F6D7C]">
+              <div className="rounded-2xl border border-[#3E5270] bg-[#2E405C] p-4">
+                <p className="text-sm font-semibold text-[#FFFFFF]">Как это работает</p>
+                <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#C9D5E3]">
                   <li>1. Нажмите «Создать QR-код».</li>
                   <li>2. Система сама создаст комнату и ссылку на чат.</li>
                   <li>3. Покажите QR-код человеку или скачайте PNG.</li>
@@ -322,23 +322,23 @@ export function QrContact() {
               </div>
 
               {!room ? (
-                <button type="button" onClick={() => void createChatRoom()} disabled={creating} className="inline-flex items-center justify-center rounded-full bg-[#F4721E] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#E06818] disabled:opacity-50">
+                <button type="button" onClick={() => void createChatRoom()} disabled={creating} className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-6 py-3.5 text-base font-semibold text-[#26364F] shadow-sm transition hover:bg-[#DDD0C2] disabled:opacity-50">
                   {creating ? "Создаём QR-код..." : "Создать QR-код"}
                 </button>
               ) : (
                 <div className="space-y-3">
-                  <div className="rounded-2xl border border-[#DDD1C3] bg-[#FAF6F1] px-4 py-3">
-                    <p className="text-sm font-medium text-[#2C3E55]">Статус: {chatUrl ? "QR-код готов" : "Комната создана, но публичный HTTPS-адрес сайта не настроен"}</p>
-                    {chatUrl && <p className="mt-1 break-all text-xs text-[#74808C]">{chatUrl}</p>}
+                  <div className="rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3">
+                    <p className="text-sm font-medium text-[#FFFFFF]">Статус: {chatUrl ? "QR-код готов" : "Комната создана, но публичный HTTPS-адрес сайта не настроен"}</p>
+                    {chatUrl && <p className="mt-1 break-all text-xs text-[#C9D5E3]">{chatUrl}</p>}
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    <button type="button" onClick={() => void copyLink()} disabled={!chatUrl} className="rounded-full border border-[#D6CABB] bg-white px-5 py-3 text-sm font-semibold text-[#4D6080] hover:bg-[#F6F1EA] disabled:opacity-50">
+                    <button type="button" onClick={() => void copyLink()} disabled={!chatUrl} className="rounded-full border border-[#3E5270] bg-[#26364F] px-5 py-3 text-sm font-semibold text-[#E9D9CA] hover:bg-[#F6F1EA] disabled:opacity-50">
                       {copied ? "Скопировано" : "Скопировать ссылку"}
                     </button>
-                    <a href={chatUrl || "#"} onClick={(e) => { if (!chatUrl) e.preventDefault(); }} className={`inline-flex items-center justify-center rounded-full border border-[#D2C4B3] bg-white px-5 py-3 text-sm font-medium text-[#3E4F63] hover:bg-[#F6F1EA] ${!chatUrl ? "pointer-events-none opacity-50" : ""}`}>
+                    <a href={chatUrl || "#"} onClick={(e) => { if (!chatUrl) e.preventDefault(); }} className={`inline-flex items-center justify-center rounded-full border border-[#3E5270] bg-[#26364F] px-5 py-3 text-sm font-medium text-[#EAF0F6] hover:bg-[#F6F1EA] ${!chatUrl ? "pointer-events-none opacity-50" : ""}`}>
                       Открыть чат
                     </a>
-                    <a href="/inbox" className="inline-flex items-center justify-center rounded-full border border-[#D2C4B3] bg-white px-5 py-3 text-sm font-medium text-[#3E4F63] hover:bg-[#F6F1EA]">
+                    <a href="/inbox" className="inline-flex items-center justify-center rounded-full border border-[#3E5270] bg-[#26364F] px-5 py-3 text-sm font-medium text-[#EAF0F6] hover:bg-[#F6F1EA]">
                       Мои сообщения
                     </a>
                   </div>
@@ -349,19 +349,19 @@ export function QrContact() {
               )}
 
               {chatError && <p className="text-sm text-[#C4552D]" role="alert">{chatError}</p>}
-              <p className="text-sm text-[#74808C]">QR ведёт на страницу конкретной комнаты: <span className="font-medium text-[#556476]">/chat/&lt;уникальный-id&gt;</span>. Доступ к комнате есть только по этой ссылке.</p>
+              <p className="text-sm text-[#C9D5E3]">QR ведёт на страницу конкретной комнаты: <span className="font-medium text-[#D7DFE8]">/chat/&lt;уникальный-id&gt;</span>. Доступ к комнате есть только по этой ссылке.</p>
             </>
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#E3D9CD] bg-[#FAF6F1] p-5">
-          <div ref={canvasWrapRef} className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-[#E5DCD0]" aria-label={mode === "chat" ? "QR-код для чата" : "QR-код контакта"}>
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#3E5270] bg-[#2E405C] p-5">
+          <div ref={canvasWrapRef} className="rounded-xl bg-[#26364F] p-3 shadow-sm ring-1 ring-[#E5DCD0]" aria-label={mode === "chat" ? "QR-код для чата" : "QR-код контакта"}>
             {mode === "chat" && !room ? (
-              <div className="flex h-[180px] w-[180px] items-center justify-center rounded-lg border border-dashed border-[#D6CABB] bg-[#E9D9CA] px-4 text-center text-sm text-[#7E8A95]">
+              <div className="flex h-[180px] w-[180px] items-center justify-center rounded-lg border border-dashed border-[#3E5270] bg-[#26364F] px-4 text-center text-sm text-[#B9C7D8]">
                 Нажмите «Создать QR-код»
               </div>
             ) : mode === "chat" && !chatUrl ? (
-              <div className="flex h-[180px] w-[180px] items-center justify-center rounded-lg border border-dashed border-[#D6CABB] bg-[#E9D9CA] px-4 text-center text-sm text-[#7E8A95]">
+              <div className="flex h-[180px] w-[180px] items-center justify-center rounded-lg border border-dashed border-[#3E5270] bg-[#26364F] px-4 text-center text-sm text-[#B9C7D8]">
                 QR появится после настройки публичного HTTPS-адреса
               </div>
             ) : (
@@ -369,11 +369,11 @@ export function QrContact() {
             )}
           </div>
 
-          <button type="button" onClick={downloadPng} disabled={!canDownload} className="inline-flex items-center justify-center rounded-full bg-[#F4721E] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E06818] disabled:cursor-not-allowed disabled:opacity-45">
+          <button type="button" onClick={downloadPng} disabled={!canDownload} className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-5 py-3 text-sm font-semibold text-[#26364F] shadow-sm transition hover:bg-[#DDD0C2] disabled:cursor-not-allowed disabled:opacity-45">
             Скачать PNG
           </button>
 
-          <p className="max-w-[220px] text-center text-xs leading-relaxed text-[#7E8A95]">
+          <p className="max-w-[220px] text-center text-xs leading-relaxed text-[#B9C7D8]">
             {mode === "chat"
               ? (chatUrl ? "Этот QR открывает личный чат с вами на вашем сайте." : room ? "Комната создана. Для готового QR нужен публичный HTTPS-домен." : "Сначала создайте QR для чата.")
               : (hasContactData ? "Контакт сохранён. Можно отсканировать камерой или скачать PNG." : "Введите имя или номер, чтобы создать контакт.")}

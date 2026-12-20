@@ -266,20 +266,20 @@ export function SpeechToText() {
   const displayText = (text + (interim ? (text ? " " : "") + interim : "")).trimStart();
 
   return (
-    <div className="rounded-[1.5rem] border border-[#D6CABB] bg-white p-5 shadow-[0_6px_24px_rgba(31,45,61,0.05)] sm:p-8">
+    <div className="rounded-[1.5rem] border border-[#3E5270] bg-[#26364F] p-5 shadow-[0_6px_24px_rgba(31,45,61,0.05)] sm:p-8">
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#4D6080]">Speech to Text</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#2C3E55]">Распознать речь</h3>
-          <p className="mt-2 text-base text-[#6A7480]">Говорите в микрофон — текст появится в поле ниже.</p>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#E9D9CA]">Speech to Text</p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#FFFFFF]">Распознать речь</h3>
+          <p className="mt-2 text-base text-[#C9D5E3]">Говорите в микрофон — текст появится в поле ниже.</p>
         </div>
-        <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#F7F4EF] px-4 py-2 text-sm text-[#5F6D7C]">
+        <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#F7F4EF] px-4 py-2 text-sm text-[#C9D5E3]">
           <span className={`h-2.5 w-2.5 rounded-full ${listening ? "bg-[#D96C5C] animate-pulse" : "bg-[#B9C7BF]"}`} aria-hidden="true"></span>
           <span aria-live="polite">{status}</span>
         </div>
       </div>
 
-      <label htmlFor="stt-text" className="mb-2 block text-base font-medium text-[#2C3E55]">
+      <label htmlFor="stt-text" className="mb-2 block text-base font-medium text-[#FFFFFF]">
         Распознанный текст
       </label>
       <textarea
@@ -288,7 +288,7 @@ export function SpeechToText() {
         onChange={(e) => { setText(e.target.value); setInterim(""); finalTextRef.current = e.target.value; }}
         placeholder="Нажмите «Начать запись» и говорите..."
         spellCheck={false}
-        className="min-h-[180px] w-full resize-y rounded-2xl border border-[#D6CABB] bg-[#FAF6F1] px-5 py-4 text-[1.05rem] leading-relaxed text-[#2C3E55] outline-none transition placeholder:text-[#8C96A0] focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10"
+        className="min-h-[180px] w-full resize-y rounded-2xl border border-[#3E5270] bg-[#2E405C] px-5 py-4 text-[1.05rem] leading-relaxed text-[#FFFFFF] outline-none transition placeholder:text-[#AEBBCC] focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
       />
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -297,7 +297,7 @@ export function SpeechToText() {
             type="button"
             onClick={start}
             disabled={!supported || correcting}
-            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#F4721E] px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#E06818] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#E9D9CA] px-7 py-3 text-base font-semibold text-[#26364F] shadow-sm transition hover:bg-[#DDD0C2] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" strokeWidth="1.7"/><path d="M7 11a5 5 0 0 0 10 0M12 16v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
             Начать запись
@@ -308,7 +308,7 @@ export function SpeechToText() {
             onClick={stop}
             className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#C45F52] px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#B45347]"
           >
-            <span className="h-2.5 w-2.5 rounded-sm bg-white" aria-hidden="true"></span>
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#26364F]" aria-hidden="true"></span>
             Остановить
           </button>
         )}
@@ -317,7 +317,7 @@ export function SpeechToText() {
           type="button"
           onClick={() => void copy()}
           disabled={!displayText.trim()}
-          className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#D2C4B3] bg-white px-6 py-3 text-base font-semibold text-[#3E4F63] transition hover:bg-[#E9D9CA] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#3E5270] bg-[#26364F] px-6 py-3 text-base font-semibold text-[#EAF0F6] transition hover:bg-[#2E405C] disabled:cursor-not-allowed disabled:opacity-45"
         >
           {copied ? "Скопировано" : "Копировать"}
         </button>
@@ -326,16 +326,16 @@ export function SpeechToText() {
           type="button"
           onClick={clear}
           disabled={!displayText.trim() && !error && !listening}
-          className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#D2C4B3] bg-white px-6 py-3 text-base font-semibold text-[#3E4F63] transition hover:bg-[#E9D9CA] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#3E5270] bg-[#26364F] px-6 py-3 text-base font-semibold text-[#EAF0F6] transition hover:bg-[#2E405C] disabled:cursor-not-allowed disabled:opacity-45"
         >
           Очистить
         </button>
 
-        <span className="text-sm text-[#74808C]">{correcting ? "Исправляю текст..." : listening ? "Идёт запись" : ""}</span>
+        <span className="text-sm text-[#C9D5E3]">{correcting ? "Исправляю текст..." : listening ? "Идёт запись" : ""}</span>
       </div>
 
       {error && (
-        <p className="mt-4 rounded-2xl border border-[#F7E2D6] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]" role="alert">
+        <p className="mt-4 rounded-2xl border border-[#7A4A3A] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]" role="alert">
           {error}
         </p>
       )}

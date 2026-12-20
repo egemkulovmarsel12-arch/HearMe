@@ -276,18 +276,18 @@ export function SpeechStudio() {
   const hasAudio = playing || paused;
 
   return (
-    <div className="rounded-[1.5rem] border border-[#D6CABB] bg-white p-5 shadow-[0_6px_24px_rgba(31,45,61,0.05)] sm:p-8">
+    <div className="rounded-[1.5rem] border border-[#3E5270] bg-[#26364F] p-5 shadow-[0_6px_24px_rgba(31,45,61,0.05)] sm:p-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#4D6080]">Text to Speech</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#2C3E55]">Озвучить сообщение</h3>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#E9D9CA]">Text to Speech</p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#FFFFFF]">Озвучить сообщение</h3>
         </div>
-        <p className="text-sm text-[#74808C]">Текст не сохраняется на сервере</p>
+        <p className="text-sm text-[#C9D5E3]">Текст не сохраняется на сервере</p>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_260px]">
         <div>
-          <label htmlFor="tts-text" className="mb-2 block text-base font-medium text-[#2C3E55]">
+          <label htmlFor="tts-text" className="mb-2 block text-base font-medium text-[#FFFFFF]">
             Ваше сообщение
           </label>
           <textarea
@@ -301,9 +301,9 @@ export function SpeechStudio() {
             }}
             placeholder="Напишите здесь сообщение, которое нужно озвучить..."
             spellCheck={false}
-            className="min-h-[220px] w-full resize-y rounded-2xl border border-[#D6CABB] bg-[#FAF6F1] px-5 py-4 text-[1.05rem] leading-relaxed text-[#2C3E55] outline-none transition placeholder:text-[#8C96A0] focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10"
+            className="min-h-[220px] w-full resize-y rounded-2xl border border-[#3E5270] bg-[#2E405C] px-5 py-4 text-[1.05rem] leading-relaxed text-[#FFFFFF] outline-none transition placeholder:text-[#AEBBCC] focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
           />
-          <div className="mt-2 flex items-center justify-between gap-4 text-sm text-[#74808C]">
+          <div className="mt-2 flex items-center justify-between gap-4 text-sm text-[#C9D5E3]">
             <span>Например: «Здравствуйте, мне нужна помощь»</span>
             <span>{text.trim().length} симв.</span>
           </div>
@@ -311,38 +311,38 @@ export function SpeechStudio() {
 
         <div className="flex flex-col gap-5 rounded-2xl bg-[#F7F4EF] p-5">
           <div>
-            <label htmlFor="tts-lang" className="mb-2 block text-sm font-semibold text-[#3E4F63]">
+            <label htmlFor="tts-lang" className="mb-2 block text-sm font-semibold text-[#EAF0F6]">
               Язык
             </label>
             <select
               id="tts-lang"
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full rounded-xl border border-[#D6CABB] bg-white px-4 py-3 text-base text-[#2C3E55] outline-none focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10"
+              className="w-full rounded-xl border border-[#3E5270] bg-[#26364F] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
             >
               <option value="ru">Русский</option>
             </select>
           </div>
 
           <div>
-            <label htmlFor="tts-voice" className="mb-2 block text-sm font-semibold text-[#3E4F63]">
+            <label htmlFor="tts-voice" className="mb-2 block text-sm font-semibold text-[#EAF0F6]">
               Голос
             </label>
             <select
               id="tts-voice"
               value={voice}
               onChange={(e) => setVoice(e.target.value)}
-              className="w-full rounded-xl border border-[#D6CABB] bg-white px-4 py-3 text-base text-[#2C3E55] outline-none focus:border-[#4D6080] focus:ring-4 focus:ring-[#4D6080]/10"
+              className="w-full rounded-xl border border-[#3E5270] bg-[#26364F] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
             >
               <option value="female-natural">Женский, естественный</option>
             </select>
-            <p className="mt-2 text-sm leading-relaxed text-[#74808C]">Спокойный и понятный голос.</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#C9D5E3]">Спокойный и понятный голос.</p>
           </div>
 
           <div>
-            <label htmlFor="tts-speed" className="mb-2 flex items-center justify-between gap-3 text-sm font-semibold text-[#3E4F63]">
+            <label htmlFor="tts-speed" className="mb-2 flex items-center justify-between gap-3 text-sm font-semibold text-[#EAF0F6]">
               <span>Скорость речи</span>
-              <span className="font-medium text-[#6A7480]">{speed.toFixed(2)}×</span>
+              <span className="font-medium text-[#C9D5E3]">{speed.toFixed(2)}×</span>
             </label>
             <input
               id="tts-speed"
@@ -352,9 +352,9 @@ export function SpeechStudio() {
               step={0.05}
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
-              className="w-full accent-[#4D6080]"
+              className="w-full accent-[#E9D9CA]"
             />
-            <div className="mt-1 flex justify-between text-xs text-[#7E8A95]">
+            <div className="mt-1 flex justify-between text-xs text-[#B9C7D8]">
               <span>Медленнее</span>
               <span>Быстрее</span>
             </div>
@@ -362,12 +362,12 @@ export function SpeechStudio() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E3D9CD] pt-6">
+      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#3E5270] pt-6">
         <button
           type="button"
           onClick={() => void handleCorrectClick()}
           disabled={correcting || busy || !text.trim()}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#D2C4B3] bg-[#F3EDE4] px-6 py-3 text-base font-semibold text-[#425571] transition hover:bg-[#EFE5D8] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#3E5270] bg-[#2E405C] px-6 py-3 text-base font-semibold text-[#EAF0F6] transition hover:bg-[#2E405C] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7h11M4 12h7M4 17h5M16 13l2 2 4-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
@@ -379,7 +379,7 @@ export function SpeechStudio() {
           type="button"
           onClick={() => void speak()}
           disabled={correcting || busy || !text.trim()}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#F4721E] px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#E06818] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#E9D9CA] px-7 py-3 text-base font-semibold text-[#26364F] shadow-sm transition hover:bg-[#DDD0C2] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M8 7.5v9l8-4.5L8 7.5Z" fill="currentColor" />
@@ -391,7 +391,7 @@ export function SpeechStudio() {
           type="button"
           onClick={togglePause}
           disabled={!hasAudio}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#D2C4B3] bg-white px-6 py-3 text-base font-semibold text-[#3E4F63] transition hover:bg-[#E9D9CA] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#3E5270] bg-[#26364F] px-6 py-3 text-base font-semibold text-[#EAF0F6] transition hover:bg-[#2E405C] disabled:cursor-not-allowed disabled:opacity-45"
         >
           {playing ? (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6h2.5v12H8V6Zm5.5 0H16v12h-2.5V6Z" fill="currentColor"/></svg>
@@ -405,25 +405,25 @@ export function SpeechStudio() {
           type="button"
           onClick={stop}
           disabled={!hasAudio && !busy && !correcting}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#D2C4B3] bg-white px-6 py-3 text-base font-semibold text-[#3E4F63] transition hover:bg-[#E9D9CA] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#3E5270] bg-[#26364F] px-6 py-3 text-base font-semibold text-[#EAF0F6] transition hover:bg-[#2E405C] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>
           Stop
         </button>
 
-        <span className="min-h-[24px] text-sm text-[#6A7480]" aria-live="polite">
+        <span className="min-h-[24px] text-sm text-[#C9D5E3]" aria-live="polite">
           {correcting ? "Исправляю текст..." : busy ? "Генерация речи..." : playing ? "Идёт воспроизведение" : paused ? "Пауза" : ""}
         </span>
       </div>
 
       {notice && !error && (
-        <p className="mt-4 rounded-2xl border border-[#DDD1C3] bg-[#F3EDE4] px-4 py-3 text-sm text-[#4D6080]" role="status">
+        <p className="mt-4 rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-sm text-[#E9D9CA]" role="status">
           {notice}
         </p>
       )}
 
       {error && (
-        <p className="mt-4 rounded-2xl border border-[#F7E2D6] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]" role="alert">
+        <p className="mt-4 rounded-2xl border border-[#7A4A3A] bg-[#FBF1EC] px-4 py-3 text-sm text-[#C4552D]" role="alert">
           {error}
         </p>
       )}
