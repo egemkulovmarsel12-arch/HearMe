@@ -27,13 +27,13 @@ function HomePage() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
                 <span className="h-[3px] w-8 rounded-full bg-[#E9D9CA]" aria-hidden="true"></span>
-                <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">???????????</p>
+                <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Инструменты</p>
               </div>
               <h2 id="tool-heading" className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">
                 Напишите — и вас <span className="text-[#E9D9CA]">услышат</span>
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-[#D7DFE8]">
-                ??????? ?????, ?????????? ???? ? ?????, ???????? ??????? ????? ??? ???????? QR ??? ????.
+                Введите текст, переведите речь в текст, выберите готовую фразу или создайте QR для чата.
               </p>
             </div>
 
@@ -65,21 +65,21 @@ function HomePage() {
 function SiteHeader() {
   const [open, setOpen] = useState(false);
   const nav = [
-    { label: "???????????", href: "#tool" },
-    { label: "??? ??? ????????", href: "#how-it-works" },
-    { label: "????????????", href: "#trust" },
+    { label: "Инструменты", href: "#tool" },
+    { label: "Как это работает", href: "#how-it-works" },
+    { label: "Преимущества", href: "#trust" },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/15 bg-[#4D6080]/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <a href="#home" className="inline-flex items-center gap-3 text-[#FFFFFF]" aria-label="HearMe ? ?? ???????">
+        <a href="#home" className="inline-flex items-center gap-3 text-[#FFFFFF]" aria-label="HearMe — на главную">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#26364F] text-[#E9D9CA] ring-1 ring-white/15" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M8 7v6a4 4 0 0 0 8 0V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M12 17v4M8 21h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[1.35rem] font-bold tracking-tight text-[#FFFFFF]">HearMe</span>
-            <span className="mt-1 text-[0.68rem] font-medium tracking-[0.14em] uppercase text-[#FFFFFF]/80">???????? ??? ????????</span>
+            <span className="mt-1 text-[0.68rem] font-medium tracking-[0.14em] uppercase text-[#FFFFFF]/80">Помощник без барьеров</span>
           </span>
         </a>
 
@@ -92,7 +92,7 @@ function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link to="/inbox" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#26364F] text-[#E9D9CA] transition hover:bg-[#2E405C]" aria-label="??? ?????????" title="??? ?????????">
+          <Link to="/inbox" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#26364F] text-[#E9D9CA] transition hover:bg-[#2E405C]" aria-label="Мои сообщения" title="Мои сообщения">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4.2 2.8c-.33.22-.8-.02-.8-.42V17A2.5 2.5 0 0 1 4 14.5v-7Z" stroke="currentColor" strokeWidth="1.7"/></svg>
           </Link>
           <a href="#tool" className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-5 py-2.5 text-[0.95rem] font-semibold text-[#26364F] transition hover:bg-[#DDD0C2]">
@@ -100,17 +100,17 @@ function SiteHeader() {
           </a>
         </div>
 
-        <button type="button" className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#26364F] px-3 py-2 text-[#FFFFFF] md:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "??????? ????" : "??????? ????"} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#26364F] px-3 py-2 text-[#FFFFFF] md:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen((v) => !v)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/> : <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>}</svg>
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" className="border-t border-white/15 bg-[#425571] px-4 py-4 md:hidden" aria-label="???????? ?????????">
+        <nav id="mobile-nav" className="border-t border-white/15 bg-[#425571] px-4 py-4 md:hidden" aria-label="Основная навигация">
           <div className="flex flex-col gap-1">
             {nav.map((item) => (<a key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-[#FFFFFF] hover:bg-white/10">{item.label}</a>))}
-            <Link to="/inbox" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-[#FFFFFF] hover:bg-white/10">??? ?????????</Link>
-            <a href="#tool" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-5 py-3 text-base font-semibold text-[#26364F]">??????</a>
+            <Link to="/inbox" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-[#FFFFFF] hover:bg-white/10">Мои сообщения</Link>
+            <a href="#tool" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-5 py-3 text-base font-semibold text-[#26364F]">Начать</a>
           </div>
         </nav>
       )}
@@ -166,8 +166,8 @@ function HeroSection({ onStart }: { onStart: () => void }) {
             </div>
             <div className="relative flex h-full items-end justify-center p-6 sm:p-10">
               <div className="w-full max-w-sm rounded-[24px] border border-[#3E5270] bg-[#2E405C]/95 p-5 shadow-[0_10px_30px_rgba(44,62,85,0.10)] backdrop-blur">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9D9CA]">?????? ???????</p>
-                <p className="mt-3 text-lg font-semibold leading-snug text-[#FFFFFF]">?????????????! ??? ????? ??????, ??????????.?</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9D9CA]">Превью озвучки</p>
+                <p className="mt-3 text-lg font-semibold leading-snug text-[#FFFFFF]">«Здравствуйте! Мне нужна помощь, пожалуйста.»</p>
                 <div className="mt-4 flex items-end gap-1.5" aria-hidden="true">
                   {[10,18,12,26,16,30,20,14,24,12,18,8].map((h, i) => (
                     <span key={i} className="w-2 rounded-full bg-[#E9D9CA]/70" style={{ height: `${h + 8}px` }}></span>
@@ -178,8 +178,8 @@ function HeroSection({ onStart }: { onStart: () => void }) {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-[#FFFFFF]">???????????? ?????</p>
-                  <p className="text-xs text-[#B9C7D8]">?????? ? ???????????????</p>
+                    <p className="text-sm font-medium text-[#FFFFFF]">Естественный голос</p>
+                  <p className="text-xs text-[#B9C7D8]">Готово к воспроизведению</p>
                   </div>
                 </div>
               </div>
@@ -202,23 +202,23 @@ function MiniFeature({ icon, title }: { icon: ReactNode; title: string }) {
 
 function SituationsSection({ onPick }: { onPick: () => void }) {
   const items = [
-    { label: "? ????????", icon: <BagIcon /> },
-    { label: "? ??????????", icon: <BusIcon /> },
-    { label: "? ?????", icon: <MedIcon /> },
-    { label: "????", icon: <CafeIcon /> },
-    { label: "?? ??????", icon: <WorkIcon /> },
-    { label: "?????????", icon: <AlertIcon /> },
+    { label: "В магазине", icon: <BagIcon /> },
+    { label: "В транспорте", icon: <BusIcon /> },
+    { label: "У врача", icon: <MedIcon /> },
+    { label: "Дома", icon: <CafeIcon /> },
+    { label: "На работе", icon: <WorkIcon /> },
+    { label: "Экстренно", icon: <AlertIcon /> },
   ];
   return (
     <section className="px-4 py-14 sm:px-6 sm:py-16" aria-labelledby="situations-heading">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex items-center gap-3">
           <span className="h-[3px] w-8 rounded-full bg-[#E9D9CA]" aria-hidden="true"></span>
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">??????? ?????</p>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Быстрые фразы</p>
         </div>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="situations-heading" className="text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">????????, ??? <span className="text-[#E9D9CA]">????? ???? ???????</span></h2>
-          <button type="button" onClick={onPick} className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-[#26364F] px-5 py-2.5 text-sm font-medium text-[#E9D9CA] hover:bg-[#2E405C]">??? ????? <span aria-hidden="true">?</span></button>
+          <h2 id="situations-heading" className="text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">Ситуации, где <span className="text-[#E9D9CA]">важно быть понятым</span></h2>
+          <button type="button" onClick={onPick} className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-[#26364F] px-5 py-2.5 text-sm font-medium text-[#E9D9CA] hover:bg-[#2E405C]">Все фразы <span aria-hidden="true">→</span></button>
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -251,17 +251,17 @@ function DialoguePromo() {
           <div className="bg-[#2C3E55] px-6 py-10 text-white sm:px-10 sm:py-12">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-[#D7DFE8] ring-1 ring-white/15">
               <span className="h-2 w-2 rounded-full bg-[#E9D9CA]" aria-hidden="true"></span>
-              ??????? ??????
+              Быстрый диалог
             </p>
             <h2 id="dialogue-heading" className="mt-5 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
-              ????????? ?????? ????? <span className="text-[#E9D9CA]">QR-???</span>
+              Начинайте диалог через <span className="text-[#E9D9CA]">QR-код</span>
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#D7DFE8]">
-              ???????? QR-??? ??????????? ? ?? ??????? ??? ?? ????? ???????? ? ?????? ???????? ???. ????????? ???????? ? ???????? ???????, ? ?????? ????? ????????.
+              Создайте QR-код собеседнику — он откроет чат на своём телефоне и сможет написать вам. Сообщения приходят в реальном времени, а ответы можно озвучить.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#tool" className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-6 py-3 text-sm font-semibold text-[#26364F] transition hover:bg-[#DDD0C2]">??????? QR-???</a>
-              <Link to="/inbox" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10">??? ?????????</Link>
+              <a href="#tool" className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-6 py-3 text-sm font-semibold text-[#26364F] transition hover:bg-[#DDD0C2]">Создать QR-чат</a>
+              <Link to="/inbox" className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10">Мои сообщения</Link>
             </div>
           </div>
           <div className="relative bg-[#425571] px-6 py-10 sm:px-10 sm:py-12">
@@ -270,13 +270,13 @@ function DialoguePromo() {
             </div>
             <div className="relative mx-auto max-w-sm rounded-[24px] bg-[#26364F] p-5 text-[#FFFFFF] shadow-[0_10px_30px_rgba(0,0,0,0.12)]">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-[#FFFFFF]">??? ?? QR</p>
-                <span className="rounded-full bg-[#2E405C] px-3 py-1 text-xs font-medium text-[#E9D9CA]">? ???????? ???????</span>
+                <p className="text-sm font-semibold text-[#FFFFFF]">Чат по QR</p>
+                <span className="rounded-full bg-[#2E405C] px-3 py-1 text-xs font-medium text-[#E9D9CA]">в реальном времени</span>
               </div>
               <div className="mt-5 space-y-3">
-                <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#2E405C] px-4 py-3 text-sm text-[#FFFFFF]">????????????! ??? ???? ???????</div>
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#4D6080] px-4 py-3 text-sm text-white">??? ????? ????? ?? ???????, ??????????.</div>
-                <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#2E405C] px-4 py-3 text-sm text-[#FFFFFF]">???????, ???? ??? ??????</div>
+                <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#2E405C] px-4 py-3 text-sm text-[#FFFFFF]">Здравствуйте! Чем могу помочь?</div>
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#4D6080] px-4 py-3 text-sm text-white">Мне нужен билет на автобус, пожалуйста.</div>
+                <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-[#2E405C] px-4 py-3 text-sm text-[#FFFFFF]">Конечно, куда вам ехать?</div>
               </div>
             </div>
           </div>
@@ -288,19 +288,19 @@ function DialoguePromo() {
 
 function TrustSection() {
   const items = [
-    { title: "???????????", text: "???????? ?????, ??????? ?????? ? ??????? ?????????.", icon: <AccessIcon /> },
-    { title: "????? ?????", text: "???????????? ???????????, ??????? ??????? ???????.", icon: <VoiceIcon /> },
-    { title: "??????? ?????", text: "????, ??????, ????????? ? ??? ?????? ?????.", icon: <BoltIcon /> },
-    { title: "??????????????????", text: "???? ????????? ???????? ? ????? ????.", icon: <ShieldIcon /> },
+    { title: "Доступность", text: "Понятный текст, крупные кнопки и удобный интерфейс.", icon: <AccessIcon /> },
+    { title: "Живой голос", text: "Естественное озвучивание, которое приятно слушать.", icon: <VoiceIcon /> },
+    { title: "Быстрый старт", text: "Пиши, говори, показывай — без лишних шагов.", icon: <BoltIcon /> },
+    { title: "Конфиденциальность", text: "Ваши сообщения остаются в вашем чате.", icon: <ShieldIcon /> },
   ];
   return (
     <section id="trust" className="px-4 py-14 sm:px-6 sm:py-16 bg-[#4D6080]" aria-labelledby="trust-heading">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex items-center gap-3">
           <span className="h-[3px] w-8 rounded-full bg-[#E9D9CA]" aria-hidden="true"></span>
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">?????? HearMe</p>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Почему HearMe</p>
         </div>
-        <h2 id="trust-heading" className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">??????. ?????. <span className="text-[#E9D9CA]">???????.</span></h2>
+        <h2 id="trust-heading" className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">Просто. Тепло. <span className="text-[#E9D9CA]">Надёжно.</span></h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <div key={item.title} className="rounded-[16px] border border-[#3E5270] bg-[#26364F] p-6 shadow-[0_4px_14px_rgba(24,36,54,0.08)]">
@@ -317,18 +317,18 @@ function TrustSection() {
 
 function HowItWorks() {
   const steps = [
-    { number: "01", title: "???????? ?????????", text: "??????? ?????, ????? ??? ????? ? ??? ??? ??????." },
-    { number: "02", title: "???????? ????????", text: "????????, ?????????? ??? ???????? ?????????? ???????." },
-    { number: "03", title: "??? ??????", text: "??????? ?????????? ??? ???????? QR-??? ??? ??????? ????." },
+    { number: "01", title: "Напишите сообщение", text: "Введите текст, фразу или ответ — как вам удобно." },
+    { number: "02", title: "Выберите действие", text: "Озвучьте, скопируйте или выберите подходящий вариант." },
+    { number: "03", title: "Вас поймут", text: "Нажмите «Озвучить» или покажите QR-код для личного чата." },
   ];
   return (
     <section id="how-it-works" className="px-4 py-14 sm:px-6 sm:py-16 bg-[#425571]" aria-labelledby="how-heading">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex items-center gap-3">
           <span className="h-[3px] w-8 rounded-full bg-[#E9D9CA]" aria-hidden="true"></span>
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">??? ??? ????????</p>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Как это работает</p>
         </div>
-        <h2 id="how-heading" className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">??? ??????? ????</h2>
+        <h2 id="how-heading" className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">Три простых шага</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {steps.map((step) => (
             <div key={step.number} className="rounded-[24px] border border-[#3E5270] bg-[#26364F] p-7">
@@ -360,21 +360,21 @@ function SiteFooter() {
             </span>
             <div>
               <p className="text-xl font-bold tracking-tight">HearMe</p>
-              <p className="text-sm text-[#D7DFE8]">???????? ??? ????????</p>
+              <p className="text-sm text-[#D7DFE8]">Помощник без барьеров</p>
             </div>
           </div>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-[#D7DFE8]">
-            ???-??????, ??????? ???????? ???????? ? ???? ?????????? ??? ?????? ????????.
+            Веб-сервис, который помогает говорить и быть услышанным без лишних барьеров.
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">???????</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">Разделы</p>
           <div className="mt-4 flex flex-col gap-3 text-sm text-[#D7DFE8]">
-            <a href="#tool" className="hover:text-white">???????????</a>
-            <a href="#how-it-works" className="hover:text-white">??? ??? ????????</a>
-            <a href="#trust" className="hover:text-white">????????????</a>
-            <Link to="/inbox" className="hover:text-white">??? ?????????</Link>
+            <a href="#tool" className="hover:text-white">Инструменты</a>
+            <a href="#how-it-works" className="hover:text-white">Как это работает</a>
+            <a href="#trust" className="hover:text-white">Преимущества</a>
+            <Link to="/inbox" className="hover:text-white">Мои сообщения</Link>
           </div>
         </div>
 

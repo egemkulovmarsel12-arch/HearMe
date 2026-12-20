@@ -82,7 +82,7 @@ export function SpeechToText() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [correcting, setCorrecting] = useState(false);
-  const [status, setStatus] = useState("?????? ? ??????");
+  const [status, setStatus] = useState("Готово к записи");
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const manualStopRef = useRef(false);

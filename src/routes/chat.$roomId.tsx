@@ -186,10 +186,10 @@ function ChatPage() {
             <span className="text-lg font-semibold tracking-tight">HearMe</span>
           </Link>
           <div className="flex items-center gap-3">
-            {isOwner && <Link to="/inbox" className="text-sm font-medium text-[#FFFFFF] underline underline-offset-4">??? ?????????</Link>}
+            {isOwner && <Link to="/inbox" className="text-sm font-medium text-[#FFFFFF] underline underline-offset-4">Мои сообщения</Link>}
             <label className="inline-flex items-center gap-2 text-sm text-[#FFFFFF]">
               <input type="checkbox" checked={autoSpeak} onChange={(e) => setAutoSpeak(e.target.checked)} className="accent-[#E9D9CA]" />
-              ??????????
+              Озвучивать
             </label>
           </div>
         </div>
@@ -197,12 +197,12 @@ function ChatPage() {
 
       <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="mb-5">
-          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">???</p>
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Чат</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#FFFFFF]">
-            {room ? room.name : "????????..."}
+            {room ? room.name : "Загрузка..."}
           </h1>
           <p className="mt-2 text-sm text-[#D7DFE8]">
-            {isOwner ? "?? ? ???????? ????? ????. ???????? ???????????." : "?? ? ????. ???????? ????????? ? ?????????? ?????? ??? ?? ????? ??????????."}
+            {isOwner ? "Вы — владелец этого чата. Ответьте собеседнику." : "Вы в чате. Напишите сообщение — собеседник увидит его на своём устройстве."}
           </p>
         </div>
 
@@ -211,11 +211,11 @@ function ChatPage() {
 
         {status === "ready" && !isOwner && !nameReady && (
           <div className="mb-5 rounded-2xl border border-[#3E5270] bg-[#26364F] p-5">
-            <label htmlFor="guest-name" className="block text-base font-medium text-[#FFFFFF]">??? ??? ????????????</label>
+            <label htmlFor="guest-name" className="block text-base font-medium text-[#FFFFFF]">Как вас представить?</label>
             <p className="mt-1 text-sm text-[#C9D5E3]">Имя увидит собеседник.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <input id="guest-name" value={guestName} onChange={(e) => setGuestNameState(e.target.value)} placeholder="????????: ?????" className="min-w-0 flex-1 rounded-xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
-              <button type="button" onClick={submitName} disabled={!guestName.trim()} className="rounded-full bg-[#E9D9CA] px-6 py-3 text-base font-semibold text-[#26364F] disabled:opacity-45">??????????</button>
+              <input id="guest-name" value={guestName} onChange={(e) => setGuestNameState(e.target.value)} placeholder="Например: Айбек" className="min-w-0 flex-1 rounded-xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
+              <button type="button" onClick={submitName} disabled={!guestName.trim()} className="rounded-full bg-[#E9D9CA] px-6 py-3 text-base font-semibold text-[#26364F] disabled:opacity-45">Продолжить</button>
             </div>
           </div>
         )}
@@ -253,7 +253,7 @@ function ChatPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
-                  placeholder="???????? ?????????..."
+                  placeholder="Напишите сообщение..."
                   rows={2}
                   className="min-h-[56px] min-w-0 flex-1 resize-y rounded-2xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15"
                 />

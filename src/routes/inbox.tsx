@@ -103,24 +103,24 @@ function InboxPage() {
             </span>
             <span className="text-lg font-semibold tracking-tight">HearMe</span>
           </Link>
-          <Link to="/" className="text-sm font-medium text-[#FFFFFF] underline underline-offset-4">?? ???????</Link>
+          <Link to="/" className="text-sm font-medium text-[#FFFFFF] underline underline-offset-4">На главную</Link>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">?????? ????</p>
+            <p className="text-sm font-semibold tracking-[0.12em] uppercase text-[#FFFFFF]">Личные чаты</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#FFFFFF]">Мои сообщения</h1>
             <p className="mt-3 text-base leading-relaxed text-[#C9D5E3]">Здесь появляются чаты людей, которые написали вам по QR-коду.</p>
           </div>
           <button type="button" onClick={() => void createRoom()} disabled={creating} className="inline-flex items-center justify-center rounded-full bg-[#E9D9CA] px-6 py-3 text-sm font-semibold text-[#26364F] hover:bg-[#DDD0C2] disabled:opacity-50">
-            {creating ? "???????..." : "??????? QR-???"}
+            {creating ? "Создаём..." : "Создать QR-чат"}
           </button>
         </div>
 
         <div className="mt-6 rounded-2xl border border-[#3E5270] bg-[#26364F] p-5">
-          <label htmlFor="owner-name" className="block text-sm font-medium text-[#EAF0F6]">???? ??? (????? ???????????)</label>
+          <label htmlFor="owner-name" className="block text-sm font-medium text-[#EAF0F6]">Ваше имя (видят собеседники)</label>
           <input id="owner-name" value={ownerName} onChange={(e) => { setOwnerName(e.target.value); try { localStorage.setItem("hearme:ownerName", e.target.value); } catch {} }} className="mt-2 w-full max-w-sm rounded-xl border border-[#3E5270] bg-[#2E405C] px-4 py-3 text-base text-[#FFFFFF] outline-none focus:border-[#E9D9CA] focus:ring-4 focus:ring-[#E9D9CA]/15" />
         </div>
 
@@ -131,7 +131,7 @@ function InboxPage() {
             <p className="text-[#C9D5E3]">Загружаем...</p>
           ) : rooms.length === 0 ? (
             <div className="rounded-2xl border border-[#3E5270] bg-[#26364F] p-8 text-center">
-              <p className="text-lg font-medium text-[#FFFFFF]">???? ??? ?????</p>
+              <p className="text-lg font-medium text-[#FFFFFF]">Пока нет чатов</p>
               <p className="mt-2 text-base text-[#C9D5E3]">Создайте QR-код для общения и покажите его человеку. Когда он отсканирует и напишет — чат появится здесь.</p>
             </div>
           ) : (
@@ -142,12 +142,12 @@ function InboxPage() {
                     <div className="min-w-0">
                       <p className="text-base font-semibold text-[#FFFFFF]">{room.name}</p>
                       <p className="mt-1 truncate text-sm text-[#C9D5E3]">
-                        {room.lastMessage ? <><span className="font-medium text-[#D7DFE8]">{room.lastMessage.from === "owner" ? "??" : "??????????"}:</span> {room.lastMessage.text}</> : "????????? ???? ???"}
+                        {room.lastMessage ? <><span className="font-medium text-[#D7DFE8]">{room.lastMessage.from === "owner" ? "Вы" : "Собеседник"}:</span> {room.lastMessage.text}</> : "Сообщений пока нет"}
                       </p>
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="text-xs text-[#B9C7D8]">{formatTime(room.lastMessage?.createdAt || room.createdAt)}</p>
-                      <p className="mt-2 inline-flex rounded-full bg-[#2E405C] px-2.5 py-1 text-xs font-medium text-[#C9D5E3]">{room.messageCount || 0} ?????.</p>
+                      <p className="mt-2 inline-flex rounded-full bg-[#2E405C] px-2.5 py-1 text-xs font-medium text-[#C9D5E3]">{room.messageCount || 0} сообщ.</p>
                     </div>
                   </div>
                 </Link>
