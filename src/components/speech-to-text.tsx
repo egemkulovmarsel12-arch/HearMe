@@ -63,20 +63,15 @@ function applyLanguageToolMatches(text: string, matches: LTMatch[]) {
   }
   return out;
 }
-async function correctWithLanguageTool(text: string, lang: Lang): Promise<string> {
-  const language = lang === "en-US" ? "en-US" : "ru-RU";
-  const body = new URLSearchParams({ text, language });
-  const response = await fetch("https://api.languagetool.org/v2/check", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
-  const data = (await response.json().catch(() => ({}))) as { matches?: LTMatch[]; message?: string };
-  if (!response.ok) throw new Error(data?.message || `LanguageTool error ${response.status}`);
-  const matches = Array.isArray(data.matches) ? data.matches : [];
-  let corrected = applyLanguageToolMatches(text, matches);
-  corrected = normalizeSpaces(corrected);
-  corrected = capitalizeSentences(corrected);
-  corrected = ensureEndingPunctuation(corrected);
-  corrected = corrected.replace(/\s+([,.:;!?])/g, "$1").replace(/([,.:;!?])(?=[A-Za-zА-Яа-яЁё0-9"(\[])/gu, "$1 ");
-  corrected = capitalizeSentences(corrected);
-  return corrected.trim();
+async function correctWithLanguageTool(text: string, _lang: Lang): Promise<string> {
+  const response = await fetch("/api/correct", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ text, grammar: true, questions: "smart" }),
+  });
+  const data = (await response.json().catch(() => ({}))) as { corrected?: string; error?: string; warning?: string };
+  if (!response.ok) throw new Error(data?.error || data?.warning || `Correction error ${response.status}`);
+  return (typeof data.corrected === "string" && data.corrected.trim() ? data.corrected : text).trim();
 }
 
 export function SpeechToText() {
@@ -87,7 +82,7 @@ export function SpeechToText() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [correcting, setCorrecting] = useState(false);
-  const [status, setStatus] = useState("Готово к записи");
+  const [status, setStatus] = useState("?????? ? ??????");
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const manualStopRef = useRef(false);

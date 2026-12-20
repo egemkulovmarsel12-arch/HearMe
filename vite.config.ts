@@ -114,49 +114,9 @@ function isQuestionLike(sentence: string) {
   for (const phrase of QUESTION_PHRASES) { if (lower === phrase || lower.startsWith(phrase + " ") || lower.startsWith(phrase + ",")) return true; }
   return false;
 }
-async function proofread(text: string, language = "ru-RU") {
-  const response = await fetch(LANGUAGETOOL_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body: new URLSearchParams({ text, language }), signal: AbortSignal.timeout(15000) });
-  if (!response.ok) throw new Error(`LanguageTool вернул ${response.status}`);
-  const data: any = await response.json();
-  const matches = Array.isArray(data?.matches) ? data.matches : [];
-  const applicable = matches.filter((m: any) => typeof m?.replacements?.[0]?.value === "string" && typeof m.offset === "number" && typeof m.length === "number");
-  let corrected = text; let changes = 0;
-  for (const match of [...applicable].sort((a: any, b: any) => b.offset - a.offset)) {
-    const replacement = match?.replacements?.[0]?.value;
-    if (typeof replacement !== "string") continue;
-    if (match.offset < 0 || match.length < 0 || match.offset > corrected.length) continue;
-    const original = corrected.slice(match.offset, match.offset + match.length);
-    if (original === replacement) continue;
-    corrected = corrected.slice(0, match.offset) + replacement + corrected.slice(match.offset + match.length);
-    changes += 1;
-  }
-  return { corrected, changes };
-}
 async function correctHandler(req: any, res: any) {
-  if (req.method !== "POST") { res.setHeader("Allow", "POST"); sendJson(res, 405, { error: "Method not allowed" }); return; }
-  let raw = "";
-  try { for await (const chunk of req) { raw += chunk; if (raw.length > MAX_BODY_BYTES) { sendJson(res, 413, { error: "Text too large" }); return; } } } catch { sendJson(res, 400, { error: "Bad request" }); return; }
-  let payload: any; try { payload = JSON.parse(raw || "{}"); } catch { sendJson(res, 400, { error: "Invalid JSON" }); return; }
-  const text = typeof payload.text === "string" ? payload.text : "";
-  if (!text.trim()) { sendJson(res, 400, { error: "Field text is required" }); return; }
-  const grammar = payload.grammar !== false;
-  const questions = typeof payload.questions === "string" && QUESTION_MODES.has(payload.questions) ? payload.questions : "smart";
-  if (text.length > MAX_TEXT_LENGTH) { sendJson(res, 200, { corrected: text, changes: 0, questionsAdded: 0, skipped: true, warning: "Text too long" }); return; }
-  const language = detectLanguage(text);
-  const ruleResult = applyRussianRules(text);
-  let corrected = ruleResult.text; let changes = ruleResult.changes; let warning: string | undefined;
-  if (grammar) {
-    for (let pass = 0; pass < 2; pass += 1) {
-      try { const pr = await proofread(corrected, language); if (pr.changes === 0 && pr.corrected === corrected) break; corrected = pr.corrected; changes += pr.changes; } catch (error) { console.error("[api/correct] LanguageTool failed:", error); warning = "Service unavailable, basic rules applied."; break; }
-    }
-  }
-  for (let pass = 0; pass < 2; pass += 1) { const ar = applyRussianRules(corrected); if (ar.text === corrected) break; corrected = ar.text; changes += ar.changes; }
-  let questionsAdded = 0;
-  if (questions !== "off") { const wq = addQuestionMarks(corrected); corrected = wq.text; questionsAdded = wq.added; }
-  const fr = applyRussianRules(corrected); if (fr.text !== corrected) { corrected = fr.text; changes += fr.changes; }
-  const wg = fixGreetingPunctuation(corrected); if (wg !== corrected) { corrected = wg; changes += 1; }
-  const fr2 = applyRussianRules(corrected); if (fr2.text !== corrected) { corrected = fr2.text; changes += fr2.changes; }
-  sendJson(res, 200, { corrected, changes, questionsAdded, skipped: false, ...(warning ? { warning } : {}) });
+  const mod = await import("./server/correct.mjs");
+  return mod.correctHandler(req, res);
 }
 
 function apiTtsPlugin(): Plugin {

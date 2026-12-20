@@ -1,10 +1,9 @@
-﻿import { addQuestionMarks } from "./text-prep.mjs";
-import { applyRussianRules } from "./russian-rules.mjs";
+﻿import { applyRussianRules } from "./russian-rules.mjs";
+import { punctuateText } from "./punctuate.mjs";
 
 const LANGUAGETOOL_URL = "https://api.languagetool.org/v2/check";
 const MAX_TEXT_LENGTH = 20000;
 const MAX_BODY_BYTES = 1024 * 1024;
-
 const QUESTION_MODES = new Set(["off", "smart", "all"]);
 
 function sendJson(res, status, payload) {
@@ -31,8 +30,7 @@ async function proofread(text, language = "ru-RU") {
   const data = await response.json();
   const matches = Array.isArray(data?.matches) ? data.matches : [];
 
-  // Принимаем все исправления с предложенной заменой (орфография, грамматика, пунктуация).
-  // Применяем справа налево, чтобы смещения не ломались.
+  // Apply all replacements (spelling, grammar, punctuation) right-to-left.
   const applicable = matches.filter((match) => {
     const replacement = match?.replacements?.[0]?.value;
     return typeof replacement === "string" && typeof match.offset === "number" && typeof match.length === "number";
@@ -56,19 +54,22 @@ async function proofread(text, language = "ru-RU") {
 }
 
 function detectLanguage(text) {
-  // Если есть кириллица — проверяем как русский, иначе как английский.
-  return /[А-Яа-яЁё]/.test(text) ? "ru-RU" : "en-US";
+  return /[\u0400-\u04FF]/.test(text) ? "ru-RU" : "en-US";
 }
 
-function fixGreetingPunctuation(text) {
-  // "Привет, как дела..." -> "Привет! Как дела..."
-  return text.replace(/^(Привет|Здравствуйте|Добрый день|Добрый вечер|Доброе утро),(\s+)/u, "$1!$2");
+function postClean(text) {
+  let out = String(text ?? "");
+  out = out.replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
+  out = out.replace(/\s+([,.:;!?])/g, "$1");
+  out = out.replace(/([,.:;!?])(?=[A-Za-z\u0410-\u044f\u0401\u04510-9"(\[])/gu, "$1 ");
+  out = out.replace(/[ \t]{2,}/g, " ").trim();
+  out = out.replace(/(^|[.!?]\s+|\n+)([\p{Ll}])/gu, (m, p, l) => p + l.toUpperCase());
+  return out;
 }
 
 /**
  * POST /api/correct
  * { text, grammar?: boolean, questions?: "off" | "smart" | "all" }
- * -> { corrected, changes, questionsAdded, warning? }
  */
 export async function correctHandler(req, res) {
   if (req.method !== "POST") {
@@ -124,13 +125,17 @@ export async function correctHandler(req, res) {
 
   const language = detectLanguage(text);
 
-  // 1) Базовая нормализация/правила.
+  // 1) Local spelling/normalization rules
   const ruleResult = applyRussianRules(text);
   let corrected = ruleResult.text;
   let changes = ruleResult.changes;
   let warning;
 
-  // 2) LanguageTool (орфография, грамматика, пунктуация) — несколько проходов.
+  // 2) Local punctuation/sentence boundaries (works even without LanguageTool)
+  const punct1 = punctuateText(corrected);
+  if (punct1.text !== corrected) { corrected = punct1.text; changes += 1; }
+
+  // 3) LanguageTool (spelling, grammar, punctuation) - best effort
   if (grammar) {
     for (let pass = 0; pass < 2; pass += 1) {
       try {
@@ -140,49 +145,28 @@ export async function correctHandler(req, res) {
         changes += proofreadResult.changes;
       } catch (error) {
         console.error("[api/correct] LanguageTool failed:", error);
-        warning = "Не удалось связаться с сервисом проверки. Применены только базовые правила.";
+        warning = "Сервис проверки недоступен. Применены локальные исправления.";
         break;
       }
     }
   }
 
-  // 3) Повтор правил после коррекции.
-  for (let pass = 0; pass < 2; pass += 1) {
-    const afterRules = applyRussianRules(corrected);
-    if (afterRules.text === corrected) break;
-    corrected = afterRules.text;
-    changes += afterRules.changes;
-  }
+  // 4) Re-apply local rules and punctuation after LT
+  const ruleResult2 = applyRussianRules(corrected);
+  if (ruleResult2.text !== corrected) { corrected = ruleResult2.text; changes += ruleResult2.changes; }
 
-  // 4) Вопросительные знаки.
-  let questionsAdded = 0;
   if (questions !== "off") {
-    const withQuestions = addQuestionMarks(corrected, { all: questions === "all" });
-    corrected = withQuestions.text;
-    questionsAdded = withQuestions.added;
+    const punct2 = punctuateText(corrected);
+    if (punct2.text !== corrected) { corrected = punct2.text; changes += 1; }
   }
 
-  // 5) Финальная чистка.
-  const finalRules = applyRussianRules(corrected);
-  if (finalRules.text !== corrected) {
-    corrected = finalRules.text;
-    changes += finalRules.changes;
-  }
-  const withGreeting = fixGreetingPunctuation(corrected);
-  if (withGreeting !== corrected) {
-    corrected = withGreeting;
-    changes += 1;
-  }
-  const finalRules2 = applyRussianRules(corrected);
-  if (finalRules2.text !== corrected) {
-    corrected = finalRules2.text;
-    changes += finalRules2.changes;
-  }
+  corrected = postClean(corrected);
 
+  const questionCount = (corrected.match(/\?/g) || []).length;
   sendJson(res, 200, {
     corrected,
     changes,
-    questionsAdded,
+    questionsAdded: questionCount,
     skipped: false,
     ...(warning ? { warning } : {}),
   });

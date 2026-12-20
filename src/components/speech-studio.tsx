@@ -54,77 +54,25 @@ export function SpeechStudio() {
     if (!trimmed) return trimmed;
     if (correctedForRef.current === trimmed) return trimmed;
 
-    // Локальные частые опечатки (до LanguageTool)
-    let pre = trimmed;
-    const B = "(?<![\\p{L}\\p{N}_])";
-    const E = "(?![\\p{L}\\p{N}_])";
-    const R = (p: string, f = "giu") => new RegExp(p, f);
-    const typoPairs: [RegExp, string][] = [
-      [R(`${B}здаривъе${E}`), "здоровье"],
-      [R(`${B}здаровье${E}`), "здоровье"],
-      [R(`${B}здраствуй${E}`), "здравствуй"],
-      [R(`${B}здраствуйте${E}`), "здравствуйте"],
-      [R(`${B}превет${E}`), "привет"],
-      [R(`${B}првиет${E}`), "привет"],
-      [R(`${B}пажалуста${E}`), "пожалуйста"],
-      [R(`${B}пожалуста${E}`), "пожалуйста"],
-      [R(`${B}спосибо${E}`), "спасибо"],
-      [R(`${B}спасиба${E}`), "спасибо"],
-      [R(`${B}магазын${E}`), "магазин"],
-      [R(`${B}сегдня${E}`), "сегодня"],
-      [R(`${B}немогу${E}`), "не могу"],
-      [R(`${B}незнаю${E}`), "не знаю"],
-      [R(`${B}непонимаю${E}`), "не понимаю"],
-    ];
-    for (const [re, rep] of typoPairs) pre = pre.replace(re, rep);
-
-    // Клиентская коррекция (LanguageTool public API)
-    const lang = /[\u0410-\u042f\u0430-\u044f\u0401\u0451]/.test(pre) ? "ru-RU" : "en-US";
-    const body = new URLSearchParams({ text: pre, language: lang });
-    const response = await fetch("https://api.languagetool.org/v2/check", {
+    const response = await fetch("/api/correct", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
-      body,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ text: trimmed, grammar: true, questions: "smart" }),
       signal,
     });
-    const data = (await response.json().catch(() => ({}))) as { matches?: Array<{ offset: number; length: number; replacements?: { value: string }[] }>; message?: string };
+    const data = (await response.json().catch(() => ({}))) as { corrected?: string; warning?: string; error?: string; changes?: number };
     if (!response.ok) {
-      throw new Error((data as any)?.message || `Не удалось исправить текст (${response.status}).`);
+      throw new Error((data as any)?.error || (data as any)?.warning || `?? ??????? ????????? ????? (${response.status}).`);
     }
-
-    const matches = Array.isArray(data.matches) ? data.matches : [];
-    let corrected = pre;
-    const sorted = [...matches]
-      .filter((m) => typeof m.offset === "number" && typeof m.length === "number" && m.offset >= 0 && m.length >= 0 && m.replacements?.[0]?.value)
-      .sort((a, b) => b.offset - a.offset);
-    let changes = 0;
-    for (const m of sorted) {
-      const rep = m.replacements?.[0]?.value;
-      if (typeof rep !== "string") continue;
-      if (m.offset > corrected.length) continue;
-      const original = corrected.slice(m.offset, m.offset + m.length);
-      if (original === rep) continue;
-      corrected = corrected.slice(0, m.offset) + rep + corrected.slice(m.offset + m.length);
-      changes += 1;
-    }
-
-    // Локальная дочистка: пробелы, заглавные, знаки.
-    corrected = corrected.replace(/\s+([,.:;!?])/g, "$1").replace(/([,.:;!?])(?=[A-Za-z\u0410-\u042f\u0430-\u044f\u0401\u04510-9])/gu, "$1 ");
-    corrected = corrected.replace(/[ \t]{2,}/g, " ").trim();
-    corrected = corrected.replace(/(^|[.!?]\s+|\n+)([a-z\u0430-\u044f\u0451])/gu, (_m, p, l) => p + l.toUpperCase());
-    corrected = corrected.replace(/^(\u041f\u0440\u0438\u0432\u0435\u0442|\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435|\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c|\u0414\u043e\u0431\u0440\u044b\u0439 \u0432\u0435\u0447\u0435\u0440|\u0414\u043e\u0431\u0440\u043e\u0435 \u0443\u0442\u0440\u043e),(\s+)/u, "$1!$2");
-    if (corrected && !/[.!?]$/.test(corrected)) {
-      const last = corrected.split(/[.!?]\s*/).pop() || corrected;
-      const lower = last.toLowerCase();
-      const first = lower.split(/\s+/)[0]?.replace(/[^\p{L}-]+/gu, "") || "";
-      const qWords = new Set(["\u043a\u0430\u043a","\u0447\u0442\u043e","\u0433\u0434\u0435","\u043a\u0443\u0434\u0430","\u043a\u043e\u0433\u0434\u0430","\u043f\u043e\u0447\u0435\u043c\u0443","\u0437\u0430\u0447\u0435\u043c","\u0441\u043a\u043e\u043b\u044c\u043a\u043e","\u043a\u0442\u043e","\u043a\u0430\u043a\u043e\u0439","\u043a\u0430\u043a\u0430\u044f","\u043a\u0430\u043a\u043e\u0435","\u043a\u0430\u043a\u0438\u0435","\u043c\u043e\u0436\u043d\u043e"]);
-      corrected += qWords.has(first) ? "?" : ".";
-    }
-
-    corrected = corrected.trim();
+    const corrected = typeof data.corrected === "string" && data.corrected.trim() ? data.corrected.trim() : trimmed;
     correctedForRef.current = corrected;
-    if (changes > 0 || corrected !== trimmed) setNotice("Текст исправлен. Можно отредактировать его перед озвучиванием.");
-    else setNotice("Ошибок не найдено. Текст готов к озвучиванию.");
+    if (typeof data.warning === "string" && data.warning) {
+      setNotice(data.warning);
+    } else if ((data.changes ?? 0) > 0 || corrected !== trimmed) {
+      setNotice("????? ?????????. ????? ??????????????? ??? ????? ????????????.");
+    } else {
+      setNotice("?????? ?? ???????. ????? ????? ? ???????????.");
+    }
     return corrected;
   }, []);
 
